@@ -8,10 +8,10 @@ function createWindow() {
     minWidth: 960,
     minHeight: 640,
     title: 'Smart Cashier',
-    autoHideMenuBar: True,
+    autoHideMenuBar: true,
     webPreferences: {
-      contextIsolation: True,
-      nodeIntegration: False
+      contextIsolation: true,
+      nodeIntegration: false
     }
   });
 
