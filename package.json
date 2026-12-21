@@ -17,18 +17,23 @@
     "files": [
       "electron/**/*",
       "www/**/*",
-      "package.json"
+      "package.json",
+      "icon.png"
     ],
     "win": {
+      "icon": "icon.ico",
       "target": [
-        "portable",
         "nsis"
       ]
     },
     "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true,
-      "createDesktopShortcut": true
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Smart Cashier",
+      "installerIcon": "icon.ico",
+      "uninstallerIcon": "icon.ico"
     }
   }
 }

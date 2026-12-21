@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>سمارت كاشير — نظام إدارة السوبر ماركت ونقاط البيع</title>
+  <link rel="icon" type="image/png" href="./icon.png" />
   <script src="./libs/tailwind.js"></script>
   <script src="./libs/chart.min.js"></script>
   <script src="./libs/lucide.min.js"></script>
@@ -90,9 +91,7 @@
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
         <div class="flex items-center gap-2">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-emerald-500 flex items-center justify-center font-black text-white text-sm shadow">
-            SC
-          </div>
+          <img src="./icon.png" alt="Smart Cashier" class="w-9 h-9 rounded-xl shadow object-cover" />
           <div class="leading-tight">
             <div class="font-bold text-sm sm:text-base flex items-center gap-1.5">
               <span id="headerStoreName">نظام الكاشير</span>
@@ -592,6 +591,68 @@
             </button>
           </div>
         </div>
+
+        <!-- Persistent Database & Auto-Backup Info -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h2 class="font-bold text-sm text-slate-800 flex items-center gap-2">
+              <i data-lucide="database" class="w-4 h-4 text-blue-600"></i>
+              <span>قاعدة البيانات المحلية الدائمة (محفوظة مع كل تحديث)</span>
+            </h2>
+            <span id="dbModeBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">جاري الفحص...</span>
+          </div>
+          <p class="text-xs text-slate-500" id="dbPathText">يتم حفظ جميع الفواتير والأصناف تلقائيًا خارج مجلد البرنامج مع نسخ احتياطية يومية تلقائية لضمان عدم ضياع أي بيانات عند تحديث البرنامج.</p>
+          <div class="flex flex-wrap gap-2">
+            <button id="openDataFolderBtn" class="hidden inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl text-xs font-bold transition">
+              <i data-lucide="folder-open" class="w-4 h-4"></i>
+              <span>فتح مجلد قاعدة البيانات والنسخ التلقائية</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Optional Supabase Cloud Sync -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h2 class="font-bold text-sm text-slate-800 flex items-center gap-2">
+              <i data-lucide="cloud" class="w-4 h-4 text-emerald-600"></i>
+              <span>المزامنة السحابية مع Supabase (اختياري)</span>
+            </h2>
+            <span class="text-[11px] text-slate-500">يعمل البرنامج 100% أوفلاين بدونها</span>
+          </div>
+          <p class="text-xs text-slate-500">اربط البرنامج بحساب Supabase مجاني لحفظ نسخة سحابية أو مزامنة البيانات بين أكثر من جهاز أو فرع.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-slate-600 mb-1">رابط المشروع (Supabase Project URL)</label>
+              <input id="sbUrlInput" type="url" dir="ltr" placeholder="https://xxxxx.supabase.co" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">مفتاح الـ API العام (Anon Public Key)</label>
+              <input id="sbKeyInput" type="password" dir="ltr" placeholder="eyJhbGciOiJIUzI1NiIs..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">معرّف المتجر / الفرع (Store ID)</label>
+              <input id="sbStoreIdInput" type="text" dir="ltr" placeholder="main-store" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button id="saveSbConfigBtn" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-900 text-white px-3.5 py-2 rounded-xl text-xs font-bold transition">
+              <i data-lucide="save" class="w-4 h-4"></i>
+              <span>حفظ إعدادات Supabase</span>
+            </button>
+            <button id="sbPushBtn" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl text-xs font-bold transition">
+              <i data-lucide="cloud-upload" class="w-4 h-4"></i>
+              <span>رفع البيانات للسحابة</span>
+            </button>
+            <button id="sbPullBtn" class="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white px-3.5 py-2 rounded-xl text-xs font-bold transition">
+              <i data-lucide="cloud-download" class="w-4 h-4"></i>
+              <span>استعادة من السحابة</span>
+            </button>
+            <button id="copySbSqlBtn" class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 px-3.5 py-2 rounded-xl text-xs font-bold transition">
+              <i data-lucide="code-2" class="w-4 h-4"></i>
+              <span>نسخ كود SQL للجدول</span>
+            </button>
+          </div>
+        </div>
       </section>
 
     </main>
@@ -1078,20 +1139,81 @@
       let topProductsChartInstance = null;
       let pendingConfirmCallback = null;
 
+      const DB_SCHEMA_VERSION = 2;
+
+      function migrateState(parsed) {
+        const base = JSON.parse(JSON.stringify(EMPTY_DATA));
+        const merged = {
+          ...base,
+          ...parsed,
+          schemaVersion: DB_SCHEMA_VERSION,
+          settings: {
+            ...base.settings,
+            ...(parsed.settings || {}),
+            supabase: {
+              url: '',
+              anonKey: '',
+              storeId: 'main-store',
+              ...((parsed.settings && parsed.settings.supabase) || {})
+            }
+          },
+          products: Array.isArray(parsed.products) ? parsed.products : [],
+          customers: Array.isArray(parsed.customers) ? parsed.customers : [],
+          suppliers: Array.isArray(parsed.suppliers) ? parsed.suppliers : [],
+          sales: Array.isArray(parsed.sales) ? parsed.sales : [],
+          purchases: Array.isArray(parsed.purchases) ? parsed.purchases : [],
+          expenses: Array.isArray(parsed.expenses) ? parsed.expenses : [],
+          heldInvoices: Array.isArray(parsed.heldInvoices) ? parsed.heldInvoices : []
+        };
+        if (parsed.schemaVersion && parsed.schemaVersion < DB_SCHEMA_VERSION && window.smartCashierDB) {
+          window.smartCashierDB.createBackup('pre_v' + DB_SCHEMA_VERSION);
+        }
+        return merged;
+      }
+
       function loadState() {
+        // 1. Prefer permanent Electron local database file (Documents/SmartCashier_Data/database.json)
+        try {
+          if (window.smartCashierDB && typeof window.smartCashierDB.loadSync === 'function') {
+            const diskRaw = window.smartCashierDB.loadSync();
+            if (diskRaw) {
+              const parsed = JSON.parse(diskRaw);
+              if (parsed && Array.isArray(parsed.products)) {
+                return migrateState(parsed);
+              }
+            }
+          }
+        } catch (e) {}
+
+        // 2. Fallback / auto-migrate from existing localStorage
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
-            if (parsed && Array.isArray(parsed.products)) return parsed;
+            if (parsed && Array.isArray(parsed.products)) {
+              const migrated = migrateState(parsed);
+              if (window.smartCashierDB && typeof window.smartCashierDB.save === 'function') {
+                window.smartCashierDB.save(JSON.stringify(migrated));
+              }
+              return migrated;
+            }
           }
         } catch (e) {}
-        return JSON.parse(JSON.stringify(EMPTY_DATA));
+
+        return migrateState(EMPTY_DATA);
       }
 
       function saveState() {
+        state.schemaVersion = DB_SCHEMA_VERSION;
+        state.lastUpdated = new Date().toISOString();
+        const serialized = JSON.stringify(state);
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          if (window.smartCashierDB && typeof window.smartCashierDB.save === 'function') {
+            window.smartCashierDB.save(serialized);
+          }
+        } catch (e) {}
+        try {
+          localStorage.setItem(STORAGE_KEY, serialized);
         } catch (e) {}
       }
 
@@ -1505,3 +1627,919 @@
           !q || String(s.number).includes(q) || s.customerName.toLowerCase().includes(q)
         );
         const tbody = document.getElementById('salesTableBody');
+        if (!filtered.length) {
+          tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-400">لا توجد فواتير بعد</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = filtered.map(inv => `
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-4 font-bold text-blue-700">#${inv.number}</td>
+            <td class="py-3 px-3 text-xs text-slate-500">${fmtDate(inv.date)}</td>
+            <td class="py-3 px-3 font-semibold text-slate-800">${inv.customerName}</td>
+            <td class="py-3 px-3 text-xs text-slate-600">${inv.cashier}</td>
+            <td class="py-3 px-3 text-xs"><span class="bg-slate-100 px-2 py-0.5 rounded-lg font-bold">${inv.paymentMethod}</span></td>
+            <td class="py-3 px-3 font-extrabold text-slate-900">${fmtMoney(inv.netTotal)}</td>
+            <td class="py-3 px-3">
+              <span class="px-2 py-0.5 rounded-lg text-xs font-bold ${inv.status === 'مرتجع' ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">${inv.status}</span>
+            </td>
+            <td class="py-3 px-3 text-center">
+              <div class="inline-flex gap-1">
+                <button data-view-inv="${inv.id}" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold">طباعة</button>
+                ${inv.status !== 'مرتجع' ? `<button data-return-inv="${inv.id}" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs font-bold">مرتجع</button>` : ''}
+              </div>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      // ==================== RENDER PURCHASES & SUPPLIERS ====================
+      function renderPurchases() {
+        const supList = document.getElementById('suppliersList');
+        supList.innerHTML = state.suppliers.map(s => `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+            <div>
+              <div class="font-bold text-sm text-slate-800">${s.name}</div>
+              <div class="text-xs text-slate-500">${s.phone || 'بدون هاتف'}</div>
+            </div>
+          </div>
+        `).join('');
+
+        const tbody = document.getElementById('purchasesTableBody');
+        if (!state.purchases.length) {
+          tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-400">لا توجد فواتير شراء</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = state.purchases.map(p => `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 px-4 text-xs text-slate-500">${fmtDate(p.date)}</td>
+            <td class="py-2.5 px-3 font-semibold text-slate-800">${p.supplierName}</td>
+            <td class="py-2.5 px-3 text-slate-700">${p.productName}</td>
+            <td class="py-2.5 px-3 font-bold text-blue-700">+${p.qty}</td>
+            <td class="py-2.5 px-3 font-bold text-slate-900">${fmtMoney(p.total)}</td>
+          </tr>
+        `).join('');
+      }
+
+      // ==================== RENDER CUSTOMERS ====================
+      function renderCustomers() {
+        const grid = document.getElementById('customersGrid');
+        const list = state.customers.filter(c => !c.isDefault);
+        if (!list.length) {
+          grid.innerHTML = `<div class="col-span-full bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-400">لا يوجد عملاء مسجلون بعد</div>`;
+          return;
+        }
+        grid.innerHTML = list.map(c => {
+          const invCount = state.sales.filter(s => s.customerId === c.id && s.status !== 'مرتجع').length;
+          return `
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between gap-3">
+              <div class="flex items-start justify-between">
+                <div>
+                  <h3 class="font-bold text-slate-900">${c.name}</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">${c.phone || 'بدون هاتف'} • ${invCount} فواتير</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold ${c.balance > 0 ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">
+                  ${c.balance > 0 ? 'عليه ' + fmtMoney(c.balance) : 'خالص'}
+                </span>
+              </div>
+              <div class="flex gap-2 pt-2 border-t border-slate-100">
+                <button data-pay-cust="${c.id}" ${c.balance <= 0 ? 'disabled' : ''} class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 text-white text-xs font-bold transition">تحصيل دفعة</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // ==================== RENDER ACCOUNTS ====================
+      function renderAccounts() {
+        const validSales = state.sales.filter(s => s.status !== 'مرتجع');
+        const cashSales = validSales.filter(s => s.paymentMethod === 'نقدي').reduce((a, b) => a + b.netTotal, 0);
+        const digitalSales = validSales.filter(s => s.paymentMethod === 'فودافون كاش' || s.paymentMethod === 'فيزا').reduce((a, b) => a + b.netTotal, 0);
+        const creditSales = validSales.filter(s => s.paymentMethod === 'آجل').reduce((a, b) => a + b.netTotal, 0);
+        const totalExp = state.expenses.reduce((a, b) => a + b.amount, 0);
+        const netDrawer = cashSales - totalExp;
+
+        document.getElementById('accountsKpis').innerHTML = `
+          <div class="bg-white p-4 rounded-2xl border border-slate-200"><div class="text-xs text-slate-500">مبيعات نقدي (كاش)</div><div class="text-xl font-extrabold text-emerald-600 mt-1">${fmtMoney(cashSales)}</div></div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200"><div class="text-xs text-slate-500">فودافون كاش / فيزا</div><div class="text-xl font-extrabold text-blue-600 mt-1">${fmtMoney(digitalSales)}</div></div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200"><div class="text-xs text-slate-500">إجمالي المصروفات</div><div class="text-xl font-extrabold text-rose-600 mt-1">${fmtMoney(totalExp)}</div></div>
+          <div class="bg-slate-900 text-white p-4 rounded-2xl"><div class="text-xs text-slate-300">صافي درج النقدية (الكاش)</div><div class="text-xl font-extrabold text-emerald-400 mt-1">${fmtMoney(netDrawer)}</div><div class="text-[10px] text-slate-400 mt-0.5">آجل غير محصل: ${fmtMoney(creditSales)}</div></div>
+        `;
+
+        const tbody = document.getElementById('expensesTableBody');
+        if (!state.expenses.length) {
+          tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-400">لا توجد مصروفات مسجلة</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = state.expenses.map(e => `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 px-4 text-xs text-slate-500">${fmtDate(e.date)}</td>
+            <td class="py-2.5 px-3 font-semibold text-slate-800">${e.desc}</td>
+            <td class="py-2.5 px-3 text-xs"><span class="bg-slate-100 px-2 py-0.5 rounded-lg">${e.category}</span></td>
+            <td class="py-2.5 px-3 font-bold text-rose-600">${fmtMoney(e.amount)}</td>
+            <td class="py-2.5 px-3 text-center"><button data-del-exp="${e.id}" class="text-rose-500 hover:underline text-xs font-bold">حذف</button></td>
+          </tr>
+        `).join('');
+      }
+
+      // ==================== RENDER REPORTS ====================
+      function renderReports() {
+        const validSales = state.sales.filter(s => s.status !== 'مرتجع');
+        const totalRevenue = validSales.reduce((a, b) => a + b.netTotal, 0);
+        let totalCost = 0;
+
+        // Aggregate per product
+        const statsMap = {};
+        state.products.forEach(p => {
+          statsMap[p.id] = {
+            id: p.id, name: p.name, category: p.category, stock: p.stock,
+            soldQty: 0, revenue: 0, profit: 0
+          };
+        });
+
+        validSales.forEach(inv => {
+          inv.items.forEach(item => {
+            totalCost += (item.cost || 0) * item.qty;
+            if (statsMap[item.productId]) {
+              statsMap[item.productId].soldQty += item.qty;
+              statsMap[item.productId].revenue += item.price * item.qty;
+              statsMap[item.productId].profit += (item.price - (item.cost || 0)) * item.qty;
+            }
+          });
+        });
+
+        const totalProfit = totalRevenue - totalCost;
+        const avgInvoice = validSales.length ? totalRevenue / validSales.length : 0;
+
+        document.getElementById('reportsKpis').innerHTML = `
+          <div class="bg-white p-4 rounded-2xl border border-slate-200"><div class="text-xs text-slate-500">إجمالي المبيعات</div><div class="text-xl font-extrabold text-blue-700 mt-1">${fmtMoney(totalRevenue)}</div></div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200"><div class="text-xs text-slate-500">إجمالي الأرباح</div><div class="text-xl font-extrabold text-emerald-600 mt-1">${fmtMoney(totalProfit)}</div></div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200"><div class="text-xs text-slate-500">عدد الفواتير</div><div class="text-xl font-extrabold text-slate-900 mt-1">${validSales.length}</div></div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200"><div class="text-xs text-slate-500">متوسط الفاتورة</div><div class="text-xl font-extrabold text-indigo-600 mt-1">${fmtMoney(avgInvoice)}</div></div>
+        `;
+
+        // Table by active report tab
+        let arr = Object.values(statsMap);
+        if (currentReportTab === 'top') arr = arr.filter(x => x.soldQty > 0).sort((a, b) => b.soldQty - a.soldQty);
+        else if (currentReportTab === 'least') arr = arr.filter(x => x.soldQty > 0).sort((a, b) => a.soldQty - b.soldQty);
+        else if (currentReportTab === 'stagnant') arr = arr.filter(x => x.soldQty === 0);
+        else if (currentReportTab === 'profit') arr = arr.sort((a, b) => b.profit - a.profit);
+
+        const tbody = document.getElementById('reportTableBody');
+        if (!arr.length) {
+          tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-slate-400">لا توجد بيانات لهذا التقرير حالياً</td></tr>`;
+        } else {
+          tbody.innerHTML = arr.map(r => `
+            <tr class="hover:bg-slate-50">
+              <td class="py-2.5 px-4 font-bold text-slate-800">${r.name}</td>
+              <td class="py-2.5 px-3 text-xs text-slate-600">${r.category}</td>
+              <td class="py-2.5 px-3 font-bold text-blue-700">${r.soldQty}</td>
+              <td class="py-2.5 px-3 font-semibold">${fmtMoney(r.revenue)}</td>
+              <td class="py-2.5 px-3 font-bold text-emerald-600">${fmtMoney(r.profit)}</td>
+              <td class="py-2.5 px-3 text-xs">${r.stock}</td>
+            </tr>
+          `).join('');
+        }
+
+        // Charts (only render when reports view is visible to keep dimensions clean)
+        if (currentView === 'reports' && typeof Chart !== 'undefined') {
+          const catTotals = {};
+          Object.values(statsMap).forEach(r => {
+            catTotals[r.category] = (catTotals[r.category] || 0) + r.revenue;
+          });
+          const catLabels = Object.keys(catTotals);
+          const catValues = Object.values(catTotals);
+
+          if (categoryChartInstance) categoryChartInstance.destroy();
+          categoryChartInstance = new Chart(document.getElementById('categorySalesChart'), {
+            type: 'doughnut',
+            data: {
+              labels: catLabels,
+              datasets: [{
+                data: catValues,
+                backgroundColor: ['#2563eb', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6', '#06b6d4']
+              }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+          });
+
+          const top5 = Object.values(statsMap).sort((a, b) => b.soldQty - a.soldQty).slice(0, 6);
+          if (topProductsChartInstance) topProductsChartInstance.destroy();
+          topProductsChartInstance = new Chart(document.getElementById('topProductsChart'), {
+            type: 'bar',
+            data: {
+              labels: top5.map(p => p.name.slice(0, 18)),
+              datasets: [{
+                label: 'الكمية المباعة',
+                data: top5.map(p => p.soldQty),
+                backgroundColor: '#2563eb',
+                borderRadius: 8
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+            }
+          });
+        }
+      }
+
+      // ==================== RENDER SETTINGS & GLOBAL ====================
+      function renderGlobalMeta() {
+        const displayName = (state.settings.storeName || '').trim() || 'نظام الكاشير';
+        document.getElementById('headerStoreName').textContent = displayName;
+        document.title = displayName + ' — Smart Cashier';
+        document.getElementById('heldCountBadge').textContent = state.heldInvoices.length;
+
+        const cashiers = Array.isArray(state.settings.cashiers) && state.settings.cashiers.length
+          ? state.settings.cashiers
+          : ['المدير', 'كاشير 1'];
+        const userSel = document.getElementById('activeUserSelect');
+        const prevUser = userSel.value;
+        userSel.innerHTML = cashiers.map(c => `<option value="${c}" class="text-slate-900">${c}</option>`).join('');
+        userSel.value = cashiers.includes(prevUser) ? prevUser : cashiers[0];
+
+        const validSales = state.sales.filter(s => s.status !== 'مرتجع');
+        const todayStr = new Date().toDateString();
+        const todayTotal = validSales
+          .filter(s => new Date(s.date).toDateString() === todayStr)
+          .reduce((a, b) => a + b.netTotal, 0);
+        document.getElementById('sidebarTodaySales').textContent = fmtMoney(todayTotal);
+
+        // Settings form values
+        document.getElementById('setStoreName').value = state.settings.storeName || '';
+        document.getElementById('setStorePhone').value = state.settings.phone || '';
+        document.getElementById('setStoreAddress').value = state.settings.address || '';
+        document.getElementById('setReceiptFooter').value = state.settings.receiptFooter || '';
+        document.getElementById('setCashiers').value = cashiers.join(', ');
+      }
+
+      function renderAll() {
+        renderGlobalMeta();
+        renderPosCategories();
+        renderPosProducts();
+        renderCart();
+        renderInventory();
+        renderSales();
+        renderPurchases();
+        renderCustomers();
+        renderAccounts();
+        renderReports();
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      // ==================== EVENT LISTENERS ====================
+      // Navigation
+      document.querySelectorAll('.nav-item, .mobile-nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.dataset.view));
+      });
+
+      document.getElementById('mobileMenuToggle').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.remove('translate-x-full');
+        document.getElementById('sidebarBackdrop').classList.remove('hidden');
+      });
+      document.getElementById('closeSidebarBtn').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.add('translate-x-full');
+        document.getElementById('sidebarBackdrop').classList.add('hidden');
+      });
+      document.getElementById('sidebarBackdrop').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.add('translate-x-full');
+        document.getElementById('sidebarBackdrop').classList.add('hidden');
+      });
+
+      // Modal close buttons
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+      });
+
+      // Confirm modal buttons
+      document.getElementById('confirmCancelBtn').addEventListener('click', () => {
+        pendingConfirmCallback = null;
+        closeModal('confirmModal');
+      });
+      document.getElementById('confirmOkBtn').addEventListener('click', () => {
+        const cb = pendingConfirmCallback;
+        pendingConfirmCallback = null;
+        closeModal('confirmModal');
+        if (typeof cb === 'function') cb();
+      });
+
+      // POS Search & Barcode Enter
+      document.getElementById('posSearchInput').addEventListener('input', renderPosProducts);
+      document.getElementById('posSearchInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          const val = e.target.value.trim();
+          if (!val) return;
+          const exact = state.products.find(p => p.barcode === val) ||
+                        state.products.find(p => p.name.toLowerCase().includes(val.toLowerCase()));
+          if (exact) {
+            addToCart(exact.id);
+            e.target.value = '';
+            renderPosProducts();
+          } else {
+            showToast('لم يتم العثور على صنف بهذا الباركود', 'error');
+          }
+        }
+      });
+
+      // POS Category Delegation
+      document.getElementById('posCategoryTabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('.pos-cat-btn');
+        if (!btn) return;
+        selectedCategory = btn.dataset.cat;
+        renderPosCategories();
+        renderPosProducts();
+      });
+
+      // POS Product Grid Delegation
+      document.getElementById('posProductGrid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-add-prod]');
+        if (!btn || btn.disabled) return;
+        addToCart(btn.dataset.addProd);
+      });
+
+      // Cart Actions Delegation
+      document.getElementById('posCartList').addEventListener('click', (e) => {
+        const dec = e.target.closest('[data-qty-dec]');
+        const inc = e.target.closest('[data-qty-inc]');
+        const del = e.target.closest('[data-qty-del]');
+        if (dec) updateCartQty(dec.dataset.qtyDec, -1);
+        else if (inc) updateCartQty(inc.dataset.qtyInc, 1);
+        else if (del) {
+          cart = cart.filter(i => i.productId !== del.dataset.qtyDel);
+          renderCart();
+        }
+      });
+
+      // Totals inputs
+      ['posDiscountInput', 'posTaxInput', 'posPaidInput'].forEach(id => {
+        document.getElementById(id).addEventListener('input', renderCart);
+      });
+
+      // Quick Cash Buttons
+      document.querySelectorAll('.quick-cash-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.cash;
+          const totals = getCartTotals();
+          document.getElementById('posPaidInput').value = val === 'exact' ? totals.netTotal.toFixed(2) : val;
+          renderCart();
+        });
+      });
+
+      // Complete Sale
+      document.getElementById('completeSaleBtn').addEventListener('click', completeSale);
+
+      // Clear Cart
+      document.getElementById('clearCartBtn').addEventListener('click', () => {
+        if (!cart.length) return;
+        askConfirm('مسح الفاتورة الحالية', 'هل تريد إفراغ جميع الأصناف من الفاتورة الحالية؟', () => {
+          cart = [];
+          renderCart();
+          showToast('تم مسح الفاتورة', 'info');
+        });
+      });
+
+      // Hold Invoice
+      document.getElementById('holdInvoiceBtn').addEventListener('click', () => {
+        if (!cart.length) {
+          showToast('لا توجد أصناف لتعليقها', 'warning');
+          return;
+        }
+        state.heldInvoices.push({
+          id: 'hold_' + Date.now(),
+          date: new Date().toISOString(),
+          items: JSON.parse(JSON.stringify(cart)),
+          total: getCartTotals().netTotal
+        });
+        cart = [];
+        saveState();
+        renderAll();
+        showToast('تم تعليق الفاتورة بنجاح', 'info');
+      });
+
+      // Open Held Invoices Modal
+      document.getElementById('openHeldBtn').addEventListener('click', () => {
+        const list = document.getElementById('heldInvoicesList');
+        if (!state.heldInvoices.length) {
+          list.innerHTML = `<div class="text-center text-slate-400 text-xs py-6">لا توجد فواتير معلقة</div>`;
+        } else {
+          list.innerHTML = state.heldInvoices.map(h => `
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+              <div>
+                <div class="font-bold text-xs text-slate-800">${h.items.length} أصناف • ${fmtMoney(h.total)}</div>
+                <div class="text-[11px] text-slate-500">${fmtDate(h.date)}</div>
+              </div>
+              <div class="flex gap-1.5">
+                <button data-resume-hold="${h.id}" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-bold">استرجاع</button>
+                <button data-del-hold="${h.id}" class="px-2.5 py-1.5 rounded-lg bg-rose-100 text-rose-700 text-xs font-bold">حذف</button>
+              </div>
+            </div>
+          `).join('');
+        }
+        openModal('heldModal');
+      });
+
+      document.getElementById('heldInvoicesList').addEventListener('click', (e) => {
+        const res = e.target.closest('[data-resume-hold]');
+        const del = e.target.closest('[data-del-hold]');
+        if (res) {
+          const found = state.heldInvoices.find(h => h.id === res.dataset.resumeHold);
+          if (found) {
+            cart = found.items;
+            state.heldInvoices = state.heldInvoices.filter(h => h.id !== found.id);
+            saveState();
+            closeModal('heldModal');
+            switchView('pos');
+            showToast('تم استرجاع الفاتورة المعلقة', 'success');
+          }
+        } else if (del) {
+          state.heldInvoices = state.heldInvoices.filter(h => h.id !== del.dataset.delHold);
+          saveState();
+          closeModal('heldModal');
+          renderGlobalMeta();
+          showToast('تم حذف الفاتورة المعلقة', 'info');
+        }
+      });
+
+      // Print Receipt
+      document.getElementById('printReceiptBtn').addEventListener('click', () => {
+        window.print();
+      });
+
+      // Add / Edit Product
+      function openProductForm(prod = null) {
+        document.getElementById('productModalTitle').textContent = prod ? 'تعديل صنف' : 'إضافة صنف جديد';
+        document.getElementById('prodId').value = prod ? prod.id : '';
+        document.getElementById('prodName').value = prod ? prod.name : '';
+        document.getElementById('prodBarcode').value = prod ? prod.barcode : String(Math.floor(6221000000 + Math.random() * 8999999));
+        document.getElementById('prodCategory').value = prod ? prod.category : 'بقالة ومعلبات';
+        document.getElementById('prodCost').value = prod ? prod.cost : '';
+        document.getElementById('prodPrice').value = prod ? prod.price : '';
+        document.getElementById('prodStock').value = prod ? prod.stock : 20;
+        document.getElementById('prodMinStock').value = prod ? prod.minStock : 5;
+        openModal('productModal');
+      }
+
+      document.getElementById('openAddProductModalBtn').addEventListener('click', () => openProductForm(null));
+      document.getElementById('quickAddProductBtn').addEventListener('click', () => openProductForm(null));
+      document.getElementById('genBarcodeBtn').addEventListener('click', () => {
+        document.getElementById('prodBarcode').value = String(Math.floor(6221000000 + Math.random() * 8999999));
+      });
+
+      document.getElementById('productForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('prodId').value;
+        const payload = {
+          id: id || 'p_' + Date.now(),
+          name: document.getElementById('prodName').value.trim(),
+          barcode: document.getElementById('prodBarcode').value.trim(),
+          category: document.getElementById('prodCategory').value,
+          cost: Number(document.getElementById('prodCost').value) || 0,
+          price: Number(document.getElementById('prodPrice').value) || 0,
+          stock: parseInt(document.getElementById('prodStock').value, 10) || 0,
+          minStock: parseInt(document.getElementById('prodMinStock').value, 10) || 5
+        };
+        if (id) {
+          const idx = state.products.findIndex(p => p.id === id);
+          if (idx > -1) state.products[idx] = payload;
+          showToast('تم تحديث بيانات الصنف', 'success');
+        } else {
+          state.products.unshift(payload);
+          showToast('تمت إضافة الصنف للمخزن', 'success');
+        }
+        saveState();
+        closeModal('productModal');
+        renderAll();
+      });
+
+      // Inventory Filters & Table Actions
+      document.getElementById('invSearchInput').addEventListener('input', renderInventory);
+      document.getElementById('invCategoryFilter').addEventListener('change', renderInventory);
+      document.getElementById('invLowStockOnly').addEventListener('change', renderInventory);
+
+      document.getElementById('inventoryTableBody').addEventListener('click', (e) => {
+        const editBtn = e.target.closest('[data-edit-prod]');
+        const delBtn = e.target.closest('[data-del-prod]');
+        if (editBtn) {
+          const prod = state.products.find(p => p.id === editBtn.dataset.editProd);
+          if (prod) openProductForm(prod);
+        } else if (delBtn) {
+          const prod = state.products.find(p => p.id === delBtn.dataset.delProd);
+          if (!prod) return;
+          askConfirm('حذف صنف', `هل تريد حذف "${prod.name}" من المخزن؟`, () => {
+            state.products = state.products.filter(p => p.id !== prod.id);
+            saveState();
+            renderAll();
+            showToast('تم حذف الصنف', 'info');
+          });
+        }
+      });
+
+      // Sales Table Actions & Search
+      document.getElementById('salesSearchInput').addEventListener('input', renderSales);
+      document.getElementById('salesTableBody').addEventListener('click', (e) => {
+        const viewBtn = e.target.closest('[data-view-inv]');
+        const retBtn = e.target.closest('[data-return-inv]');
+        if (viewBtn) {
+          const inv = state.sales.find(s => s.id === viewBtn.dataset.viewInv);
+          if (inv) openReceiptModal(inv);
+        } else if (retBtn) {
+          const inv = state.sales.find(s => s.id === retBtn.dataset.returnInv);
+          if (!inv) return;
+          askConfirm('تأكيد مرتجع الفاتورة', `سيتم عمل مرتجع للفاتورة #${inv.number} وإعادة الكميات للمخزن.`, () => {
+            inv.status = 'مرتجع';
+            inv.items.forEach(item => {
+              const prod = state.products.find(p => p.id === item.productId);
+              if (prod) prod.stock += item.qty;
+            });
+            if (inv.paymentMethod === 'آجل') {
+              const cust = state.customers.find(c => c.id === inv.customerId);
+              if (cust) cust.balance = Math.max(0, Number((cust.balance - inv.netTotal).toFixed(2)));
+            }
+            saveState();
+            renderAll();
+            showToast(`تم عمل مرتجع للفاتورة #${inv.number}`, 'info');
+          });
+        }
+      });
+
+      // Export Sales CSV
+      document.getElementById('exportSalesCsvBtn').addEventListener('click', () => {
+        const header = 'رقم الفاتورة,التاريخ,العميل,الكاشير,طريقة الدفع,الصافي,الحالة\n';
+        const rows = state.sales.map(s =>
+          `${s.number},"${fmtDate(s.date)}","${s.customerName}","${s.cashier}","${s.paymentMethod}",${s.netTotal},"${s.status}"`
+        ).join('\n');
+        const blob = new Blob(['\uFEFF' + header + rows], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'sales_report.csv';
+        a.click();
+        showToast('تم تصدير ملف Excel (CSV) بنجاح', 'success');
+      });
+
+      // Customers Add & Collect Payment
+      document.getElementById('openAddCustomerBtn').addEventListener('click', () => {
+        document.getElementById('customerForm').reset();
+        openModal('customerModal');
+      });
+      document.getElementById('customerForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.customers.push({
+          id: 'c_' + Date.now(),
+          name: document.getElementById('custName').value.trim(),
+          phone: document.getElementById('custPhone').value.trim(),
+          balance: Number(document.getElementById('custBalance').value) || 0,
+          isDefault: false
+        });
+        saveState();
+        closeModal('customerModal');
+        renderAll();
+        showToast('تمت إضافة العميل بنجاح', 'success');
+      });
+
+      document.getElementById('customersGrid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-pay-cust]');
+        if (!btn || btn.disabled) return;
+        const cust = state.customers.find(c => c.id === btn.dataset.payCust);
+        if (!cust) return;
+        document.getElementById('payCustId').value = cust.id;
+        document.getElementById('payCustNameLabel').textContent = cust.name;
+        document.getElementById('payCustBalanceLabel').textContent = fmtMoney(cust.balance);
+        document.getElementById('payCustAmount').value = cust.balance;
+        openModal('custPayModal');
+      });
+
+      document.getElementById('custPayForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const cid = document.getElementById('payCustId').value;
+        const amt = Number(document.getElementById('payCustAmount').value) || 0;
+        const cust = state.customers.find(c => c.id === cid);
+        if (!cust || amt <= 0) return;
+        cust.balance = Math.max(0, Number((cust.balance - amt).toFixed(2)));
+        saveState();
+        closeModal('custPayModal');
+        renderAll();
+        showToast(`تم تحصيل ${fmtMoney(amt)} من ${cust.name}`, 'success');
+      });
+
+      // Suppliers & Purchases
+      document.getElementById('openAddSupplierBtn').addEventListener('click', () => {
+        document.getElementById('supplierForm').reset();
+        openModal('supplierModal');
+      });
+      document.getElementById('supplierForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.suppliers.push({
+          id: 's_' + Date.now(),
+          name: document.getElementById('supName').value.trim(),
+          phone: document.getElementById('supPhone').value.trim()
+        });
+        saveState();
+        closeModal('supplierModal');
+        renderAll();
+        showToast('تمت إضافة المورد بنجاح', 'success');
+      });
+
+      document.getElementById('openAddPurchaseBtn').addEventListener('click', () => {
+        if (!state.suppliers.length || !state.products.length) {
+          showToast('أضف مورد واحد وصنف واحد على الأقل أولاً', 'warning');
+          return;
+        }
+        document.getElementById('purchSupplier').innerHTML = state.suppliers.map(s => `<option value="${s.name}">${s.name}</option>`).join('');
+        document.getElementById('purchProduct').innerHTML = state.products.map(p => `<option value="${p.id}">${p.name} (الحالي: ${p.stock})</option>`).join('');
+        const firstProd = state.products[0];
+        if (firstProd) document.getElementById('purchUnitCost').value = firstProd.cost;
+        openModal('purchaseModal');
+      });
+
+      document.getElementById('purchProduct').addEventListener('change', (e) => {
+        const prod = state.products.find(p => p.id === e.target.value);
+        if (prod) document.getElementById('purchUnitCost').value = prod.cost;
+      });
+
+      document.getElementById('purchaseForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const prod = state.products.find(p => p.id === document.getElementById('purchProduct').value);
+        const qty = parseInt(document.getElementById('purchQty').value, 10) || 0;
+        const unitCost = Number(document.getElementById('purchUnitCost').value) || 0;
+        if (!prod || qty <= 0) return;
+        prod.stock += qty;
+        prod.cost = unitCost;
+        state.purchases.unshift({
+          id: 'pur_' + Date.now(),
+          date: new Date().toISOString(),
+          supplierName: document.getElementById('purchSupplier').value,
+          productName: prod.name,
+          qty,
+          unitCost,
+          total: qty * unitCost
+        });
+        saveState();
+        closeModal('purchaseModal');
+        renderAll();
+        showToast(`تم توريد ${qty} من ${prod.name} للمخزن`, 'success');
+      });
+
+      // Expenses
+      document.getElementById('openAddExpenseBtn').addEventListener('click', () => {
+        document.getElementById('expenseForm').reset();
+        openModal('expenseModal');
+      });
+      document.getElementById('expenseForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.expenses.unshift({
+          id: 'exp_' + Date.now(),
+          date: new Date().toISOString(),
+          desc: document.getElementById('expDesc').value.trim(),
+          category: document.getElementById('expCat').value,
+          amount: Number(document.getElementById('expAmount').value) || 0
+        });
+        saveState();
+        closeModal('expenseModal');
+        renderAll();
+        showToast('تم تسجيل المصروف بنجاح', 'success');
+      });
+
+      document.getElementById('expensesTableBody').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-del-exp]');
+        if (!btn) return;
+        state.expenses = state.expenses.filter(x => x.id !== btn.dataset.delExp);
+        saveState();
+        renderAll();
+        showToast('تم حذف المصروف', 'info');
+      });
+
+      // Report Sub-tabs
+      document.querySelectorAll('.report-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentReportTab = btn.dataset.rtab;
+          document.querySelectorAll('.report-tab-btn').forEach(b => {
+            const active = b.dataset.rtab === currentReportTab;
+            b.className = `report-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap ${
+              active ? 'bg-blue-600 text-white' : 'text-slate-600 hover:bg-slate-200'
+            }`;
+          });
+          renderReports();
+        });
+      });
+
+      // Settings Form
+      document.getElementById('settingsForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.settings.storeName = document.getElementById('setStoreName').value.trim();
+        state.settings.phone = document.getElementById('setStorePhone').value.trim();
+        state.settings.address = document.getElementById('setStoreAddress').value.trim();
+        state.settings.receiptFooter = document.getElementById('setReceiptFooter').value.trim();
+        const rawCashiers = document.getElementById('setCashiers').value
+          .split(/[,،]+/)
+          .map(x => x.trim())
+          .filter(Boolean);
+        state.settings.cashiers = rawCashiers.length ? rawCashiers : ['المدير', 'كاشير 1'];
+        state.settings.isSetupDone = true;
+        saveState();
+        renderGlobalMeta();
+        showToast('تم حفظ إعدادات المحل بنجاح', 'success');
+      });
+
+      // First-Time Setup Form
+      document.getElementById('setupForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.settings.storeName = document.getElementById('setupStoreName').value.trim();
+        state.settings.phone = document.getElementById('setupStorePhone').value.trim();
+        state.settings.address = document.getElementById('setupStoreAddress').value.trim();
+        const adminName = document.getElementById('setupCashierName').value.trim() || 'المدير';
+        state.settings.cashiers = [adminName, 'كاشير 1'];
+        state.settings.isSetupDone = true;
+        saveState();
+        closeModal('setupModal');
+        renderAll();
+        showToast('تم إعداد بيانات المحل بنجاح — يمكنك الآن إضافة أصنافك', 'success');
+      });
+
+      document.getElementById('skipSetupBtn').addEventListener('click', () => {
+        state.settings.isSetupDone = true;
+        saveState();
+        closeModal('setupModal');
+      });
+
+      document.getElementById('clearAllDataBtn').addEventListener('click', () => {
+        askConfirm('تصفير بيانات البرنامج بالكامل', 'سيتم مسح جميع الأصناف والفواتير والعملاء والبدء من جديد لعميل جديد.', () => {
+          state = JSON.parse(JSON.stringify(EMPTY_DATA));
+          cart = [];
+          saveState();
+          renderAll();
+          openModal('setupModal');
+          showToast('تم تصفير البرنامج بالكامل', 'info');
+        });
+      });
+
+      // Backup & Restore
+      document.getElementById('exportBackupBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `smart_cashier_backup_${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        showToast('تم تحميل النسخة الاحتياطية بنجاح', 'success');
+      });
+
+      document.getElementById('importBackupInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (!parsed || !Array.isArray(parsed.products)) throw new Error('Invalid');
+            state = parsed;
+            saveState();
+            renderAll();
+            showToast('تمت استعادة البيانات بنجاح', 'success');
+          } catch (err) {
+            showToast('ملف النسخة الاحتياطية غير صالح', 'error');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('resetDemoBtn').addEventListener('click', () => {
+        askConfirm('إعادة البيانات التجريبية', 'سيتم استرجاع بيانات السوبر ماركت الافتراضية ومسح التعديلات الحالية.', () => {
+          state = JSON.parse(JSON.stringify(DEFAULT_DATA));
+          cart = [];
+          saveState();
+          renderAll();
+          showToast('تمت إعادة البيانات التجريبية', 'info');
+        });
+      });
+
+      // Local DB & Supabase Cloud Sync Controls
+      (function initStorageAndSupabaseUI() {
+        const badge = document.getElementById('dbModeBadge');
+        const pathEl = document.getElementById('dbPathText');
+        const openFolderBtn = document.getElementById('openDataFolderBtn');
+
+        if (window.smartCashierDB && window.smartCashierDB.isDesktop) {
+          const dir = window.smartCashierDB.getDataPath();
+          if (badge) badge.textContent = 'قاعدة بيانات محلية دائمة (مفعّلة)';
+          if (pathEl && dir) pathEl.textContent = 'مسار الحفظ الدائم: ' + dir + ' — بياناتك محفوظة ومحمية بنسخ احتياطية يومية حتى بعد تحديث البرنامج.';
+          if (openFolderBtn) {
+            openFolderBtn.classList.remove('hidden');
+            openFolderBtn.addEventListener('click', () => window.smartCashierDB.openDataFolder());
+          }
+        } else {
+          if (badge) badge.textContent = 'تخزين محلي (المتصفح/الهاتف)';
+        }
+
+        const sbUrl = document.getElementById('sbUrlInput');
+        const sbKey = document.getElementById('sbKeyInput');
+        const sbStore = document.getElementById('sbStoreIdInput');
+        const sbCfg = (state.settings && state.settings.supabase) || { url: '', anonKey: '', storeId: 'main-store' };
+        if (sbUrl) sbUrl.value = sbCfg.url || '';
+        if (sbKey) sbKey.value = sbCfg.anonKey || '';
+        if (sbStore) sbStore.value = sbCfg.storeId || 'main-store';
+
+        function getSbConfig() {
+          const url = (sbUrl ? sbUrl.value : '').trim().replace(/\/+$/, '');
+          const anonKey = (sbKey ? sbKey.value : '').trim();
+          const storeId = (sbStore ? sbStore.value : '').trim() || 'main-store';
+          return { url, anonKey, storeId };
+        }
+
+        const saveSbBtn = document.getElementById('saveSbConfigBtn');
+        if (saveSbBtn) {
+          saveSbBtn.addEventListener('click', () => {
+            state.settings.supabase = getSbConfig();
+            saveState();
+            showToast('تم حفظ إعدادات Supabase بنجاح', 'success');
+          });
+        }
+
+        const copySqlBtn = document.getElementById('copySbSqlBtn');
+        if (copySqlBtn) {
+          copySqlBtn.addEventListener('click', async () => {
+            const sql = "create table if not exists smart_cashier_backups (\n  store_id text primary key,\n  data jsonb not null,\n  updated_at timestamptz default now()\n);\nalter table smart_cashier_backups disable row level security;";
+            try {
+              await navigator.clipboard.writeText(sql);
+              showToast('تم نسخ كود إنشاء الجدول — الصقه في SQL Editor داخل Supabase', 'success');
+            } catch (e) {
+              showToast('انسخ الكود يدويًا من الإعدادات', 'info');
+            }
+          });
+        }
+
+        const sbPushBtn = document.getElementById('sbPushBtn');
+        if (sbPushBtn) {
+          sbPushBtn.addEventListener('click', async () => {
+            const cfg = getSbConfig();
+            if (!cfg.url || !cfg.anonKey) {
+              showToast('أدخل رابط Supabase ومفتاح Anon Key أولًا', 'error');
+              return;
+            }
+            state.settings.supabase = cfg;
+            saveState();
+            try {
+              const res = await fetch(cfg.url + '/rest/v1/smart_cashier_backups?on_conflict=store_id', {
+                method: 'POST',
+                headers: {
+                  'apikey': cfg.anonKey,
+                  'Authorization': 'Bearer ' + cfg.anonKey,
+                  'Content-Type': 'application/json',
+                  'Prefer': 'resolution=merge-duplicates'
+                },
+                body: JSON.stringify({ store_id: cfg.storeId, data: state, updated_at: new Date().toISOString() })
+              });
+              if (!res.ok) throw new Error('HTTP ' + res.status);
+              showToast('تم رفع نسخة كاملة من بياناتك إلى Supabase بنجاح', 'success');
+            } catch (err) {
+              showToast('تعذر الاتصال بـ Supabase — تأكد من الإنترنت والجدول والمفتاح', 'error');
+            }
+          });
+        }
+
+        const sbPullBtn = document.getElementById('sbPullBtn');
+        if (sbPullBtn) {
+          sbPullBtn.addEventListener('click', async () => {
+            const cfg = getSbConfig();
+            if (!cfg.url || !cfg.anonKey) {
+              showToast('أدخل رابط Supabase ومفتاح Anon Key أولًا', 'error');
+              return;
+            }
+            try {
+              const res = await fetch(cfg.url + '/rest/v1/smart_cashier_backups?store_id=eq.' + encodeURIComponent(cfg.storeId) + '&select=data', {
+                headers: {
+                  'apikey': cfg.anonKey,
+                  'Authorization': 'Bearer ' + cfg.anonKey
+                }
+              });
+              if (!res.ok) throw new Error('HTTP ' + res.status);
+              const rows = await res.json();
+              if (!rows || !rows.length || !rows[0].data) {
+                showToast('لا توجد نسخة محفوظة لهذا المتجر على Supabase', 'info');
+                return;
+              }
+              if (window.smartCashierDB) await window.smartCashierDB.createBackup('before_cloud_restore');
+              state = migrateState(rows[0].data);
+              state.settings.supabase = cfg;
+              saveState();
+              renderAll();
+              showToast('تم استعادة البيانات من Supabase بنجاح', 'success');
+            } catch (err) {
+              showToast('تعذر الاستعادة من Supabase — تأكد من الاتصال والإعدادات', 'error');
+            }
+          });
+        }
+      })();
+
+      // Init
+      updateClock();
+      setInterval(updateClock, 30000);
+      renderAll();
+      if (!state.settings.isSetupDone) {
+        openModal('setupModal');
+      }
+    })();
+  </script>
+</body>
+</html>
