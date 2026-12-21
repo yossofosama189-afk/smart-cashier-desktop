@@ -17,6 +17,14 @@ jobs:
         with:
           node-version: 20
 
+      - name: Bundle offline libraries
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path www/libs | Out-Null
+          Invoke-WebRequest -Uri "https://cdn.tailwindcss.com/3.4.17" -OutFile "www/libs/tailwind.js"
+          Invoke-WebRequest -Uri "https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" -OutFile "www/libs/chart.min.js"
+          Invoke-WebRequest -Uri "https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" -OutFile "www/libs/lucide.min.js"
+
       - name: Install dependencies
         run: npm install
 
