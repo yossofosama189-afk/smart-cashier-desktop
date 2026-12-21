@@ -1,6 +1,8 @@
 const { app, BrowserWindow } = require('electron');
 const path = require('path');
 
+app.disableHardwareAcceleration();
+
 function createWindow() {
   const win = new BrowserWindow({
     width: 1280,
@@ -9,13 +11,18 @@ function createWindow() {
     minHeight: 640,
     title: 'Smart Cashier',
     autoHideMenuBar: true,
+    show: false,
     webPreferences: {
       contextIsolation: true,
       nodeIntegration: false
     }
   });
 
-  win.maximize();
+  win.once('ready-to-show', () => {
+    win.maximize();
+    win.show();
+  });
+
   win.loadFile(path.join(__dirname, '..', 'www', 'index.html'));
 }
 
