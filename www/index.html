@@ -986,6 +986,7 @@
   <script>
     (function () {
       const STORAGE_KEY = 'smart_cashier_commercial_v2';
+      const DB_SCHEMA_VERSION = 2;
 
       const EMPTY_DATA = {
         settings: {
@@ -1138,8 +1139,6 @@
       let categoryChartInstance = null;
       let topProductsChartInstance = null;
       let pendingConfirmCallback = null;
-
-      const DB_SCHEMA_VERSION = 2;
 
       function migrateState(parsed) {
         const base = JSON.parse(JSON.stringify(EMPTY_DATA));
